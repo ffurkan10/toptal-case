@@ -58,12 +58,11 @@ const UserDetailPage = () => {
                 {userPosts?.length > 0 ? (
                     <div className="flex flex-col gap-4">
                         {userPosts?.map((post: Post) => (
-                            <div key={post.id} className="rounded shadow bg-white p-4 relative">
+                            <div key={post.id} className="rounded shadow bg-white p-4 relative group">
                                 <h4 className="font-semibold">{post.title}</h4>
                                 <p>{post.body}</p>
-                                <CiEdit onClick={() => {dispatch(showModal("updatePost")); dispatch(setSelectedPost(post));}} size={20} className="absolute top-4 right-12 text-primary cursor-pointer" />
-                                <IoIosCloseCircleOutline onClick={() => dispatch(deletePost(post.id))} size={20} color='red' className='absolute top-4 right-4 cursor-pointer' />
-                                
+                                <CiEdit onClick={() => {dispatch(showModal("updatePost")); dispatch(setSelectedPost(post));}} size={20} className="absolute top-4 right-12 text-primary cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <IoIosCloseCircleOutline onClick={() => dispatch(deletePost(post.id))} size={20} color='red' className='absolute top-4 right-4 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity' />
                             </div>
                         ))}
                     </div>
