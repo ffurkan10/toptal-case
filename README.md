@@ -1,69 +1,45 @@
-# React + TypeScript + Vite
+# Da Vinci Board Game – Frontend Case (React + TypeScript + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+JSONPlaceholder API’sini kullanarak Users ve Posts listelerini gösteren; temel CRUD işlemlerini ve listeler arası userId ilişkisini yöneten bir frontend uygulaması.
 
-Currently, two official plugins are available:
+Canlı Demo: [https://…vercel.app](https://da-vinci-board-game-one.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Depo: [https://github.com/…/davinci-case](https://github.com/ffurkan10/Da-Vinci-Board-Game)
 
-## Expanding the ESLint configuration
+Bu çalışma Frontend Developer pozisyonu için hazırlanmıştır. Backend servisi olarak [https://jsonplaceholder.typicode.com/](https://jsonplaceholder.typicode.com/)
+kullanılmıştır.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Özellikler
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Homepage: “Users” ve “Posts” sayfalarına giden basit giriş ekranı.
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+User List: id, name, username, email kolonları.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Post List: userId, id, title kolonları.
+
+CRUD: Her iki listede Create / Read / Update / Delete (form modal/inline edit).
+
+İlişki: userId ile kullanıcı–post ilişkisi (ör. User detayından o kullanıcıya ait postlar).
+
+Tip Güvenliği: TypeScript tipleri (User, Post, API cevapları).
+
+Not (JSONPlaceholder): POST/PUT/DELETE istekleri “sahte” (mock) olarak başarı döner; kalıcı değişiklik persist edilmez. UI tarafında optimistic update ile kullanıcı deneyimi iyileştirilmiştir.
+
+## Komutlar
+```bash
+# Geliştirme sunucusu
+npm run dev
+
+# Production build
+npm run build
+
+# Yerelde build'i önizleme
+npm run preview
+
+# Lint
+npm run lint
+
+# Format (opsiyonel)
+npm run format
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
