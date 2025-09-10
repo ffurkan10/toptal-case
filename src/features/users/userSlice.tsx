@@ -6,7 +6,6 @@ import { showModal } from "../modal/modalSlice";
 export const getUsers = createAsyncThunk( "user/getUsers", async () => {
     try {
       const { data } = await axios.get("https://jsonplaceholder.typicode.com/users");
-        console.log("Fetched users:", data);
 
       return data;
     } catch (error) {
@@ -19,7 +18,6 @@ export const getUsers = createAsyncThunk( "user/getUsers", async () => {
 export const addNewUser = createAsyncThunk( "user/addNewUser", async (userData: NewUser, thunkAPI) => {
     try {
       const { data } = await axios.post("https://jsonplaceholder.typicode.com/users", userData);
-        console.log("Created user:", data);
 
         if (data){
           thunkAPI.dispatch(showModal(null));
@@ -36,7 +34,22 @@ export const addNewUser = createAsyncThunk( "user/addNewUser", async (userData: 
 export const updateUser = createAsyncThunk( "user/updateUser", async (userData: NewUser, thunkAPI) => {
     try {
       const { data } = await axios.put(`https://jsonplaceholder.typicode.com/users/${userData?.id}`, userData);
-        console.log("Updated user:", data);
+
+        if (data){
+          thunkAPI.dispatch(showModal(null));
+        }
+
+      return data;
+    } catch (error) {
+      console.error("Error:", error);
+      throw error;
+    }
+  }
+);
+
+export const deleteUser = createAsyncThunk( "user/deleteUser", async (userId: number, thunkAPI) => {
+    try {
+      const { data } = await axios.delete(`https://jsonplaceholder.typicode.com/users/${userId}`);
 
         if (data){
           thunkAPI.dispatch(showModal(null));
@@ -112,8 +125,21 @@ const userSlice = createSlice({
         state.isError = true;
     })
 
-  }
-});
+    //! deleteUser
+    .addCase(deleteUser.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+    })
+    .addCase(deleteUser.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isError = false;
+        state.users = state.users.filter(user => user.id !== action.payload.id);
+    })
+    .addCase(deleteUser.rejected, (state) => {
+        state.isLoading = false;
+        state.isError = true;
+    });
+  }});
 
 export const { setSelectedUser } = userSlice.actions;
 

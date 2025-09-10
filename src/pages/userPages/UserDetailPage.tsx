@@ -7,8 +7,9 @@ import type { Post } from "../../features/posts/types";
 import { showModal } from "../../features/modal/modalSlice";
 import Button from "../../components/elements/Button";
 import { CiEdit } from "react-icons/ci";
-import { setSelectedPost, setUserPosts } from "../../features/posts/postSlice";
+import { deletePost, setSelectedPost, setUserPosts } from "../../features/posts/postSlice";
 import { setSelectedUser } from "../../features/users/userSlice";
+import { IoIosCloseCircleOutline } from "react-icons/io";
 
 const UserDetailPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -60,7 +61,9 @@ const UserDetailPage = () => {
                             <div key={post.id} className="rounded shadow bg-white p-4 relative">
                                 <h4 className="font-semibold">{post.title}</h4>
                                 <p>{post.body}</p>
-                                <CiEdit onClick={() => {dispatch(showModal("updatePost")); dispatch(setSelectedPost(post));}} size={20} className="absolute top-4 right-4 text-primary cursor-pointer" />
+                                <CiEdit onClick={() => {dispatch(showModal("updatePost")); dispatch(setSelectedPost(post));}} size={20} className="absolute top-4 right-12 text-primary cursor-pointer" />
+                                <IoIosCloseCircleOutline onClick={() => dispatch(deletePost(post.id))} size={20} color='red' className='absolute top-4 right-4 cursor-pointer' />
+                                
                             </div>
                         ))}
                     </div>

@@ -6,7 +6,6 @@ import { showModal } from "../modal/modalSlice";
 export const getAllPosts = createAsyncThunk( "post/getAllPosts", async () => {
     try {
       const { data } = await axios.get("https://jsonplaceholder.typicode.com/posts");
-        console.log("Fetched posts:", data);
 
       return data;
     } catch (error) {
@@ -19,7 +18,6 @@ export const getAllPosts = createAsyncThunk( "post/getAllPosts", async () => {
 export const getPostDetail = createAsyncThunk( "post/getPostDetail", async (postId: number) => {
     try {
       const { data } = await axios.get(`https://jsonplaceholder.typicode.com/posts/${postId}`);
-        console.log("Post detail:", data);
 
       return data;
     } catch (error) {
@@ -32,7 +30,6 @@ export const getPostDetail = createAsyncThunk( "post/getPostDetail", async (post
 export const addNewPost = createAsyncThunk( "post/addNewPost", async (postData: NewPost, thunkAPI) => {
     try {
       const { data } = await axios.post("https://jsonplaceholder.typicode.com/posts", postData);
-        console.log("Added new post:", data);
         if(data) {
           thunkAPI.dispatch(showModal(null));
         }
@@ -47,10 +44,8 @@ export const addNewPost = createAsyncThunk( "post/addNewPost", async (postData: 
 
 export const updatePost = createAsyncThunk( "post/updatePost", async ({postId, postData}: {postId: number|undefined, postData: UpdatePost}, thunkAPI) => {
     try {
-      console.log(postId, postData);
       
       const { data } = await axios.put(`https://jsonplaceholder.typicode.com/posts/${postId}`, postData);
-      console.log("Updated post:", data);
 
       if(data) {
         thunkAPI.dispatch(showModal(null));
@@ -67,7 +62,6 @@ export const updatePost = createAsyncThunk( "post/updatePost", async ({postId, p
 export const deletePost = createAsyncThunk( "post/deletePost", async (postId: number) => {
     try {
       const { data } = await axios.delete(`https://jsonplaceholder.typicode.com/posts/${postId}`);
-        console.log("Deleted post:", data);
 
       return data;
     } catch (error) {
